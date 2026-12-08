@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
   pull-requests: write
 
@@ -46,6 +47,7 @@ jobs:
             $cmd
           done || true
       - uses: peter-evans/create-pull-request@v8
+        id: pr
         with:
           branch: chore/tools-update
           base: main
@@ -62,3 +64,9 @@ jobs:
             ```
 
             The locks are refreshed. CI runs the tests. See [How to update the tools](docs/how-to/update-tools.md).
+      # A pull request opened with GITHUB_TOKEN starts no workflows, so this step starts CI on its branch.
+      - name: Run CI on the pull request
+        if: steps.pr.outputs.pull-request-operation == 'created' || steps.pr.outputs.pull-request-operation == 'updated'
+        run: gh workflow run ci.yml --ref chore/tools-update
+        env:
+          GH_TOKEN: ${{ github.token }}

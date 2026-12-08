@@ -17,7 +17,7 @@ Four pins are by hand, because they are not normal Composer or npm dependencies.
 | Plugin Check sniffs | `php-tools/composer.json`, a tag zip of `WordPress/plugin-check` | the latest GitHub release |
 | `@php-wasm/node` | `php-wasm/package.json` | the npm registry |
 
-`scripts/tools-check.mjs` compares these four with upstream and prints a table. The Tools workflow runs it every Monday, writes the new pins, refreshes the lock files and opens one pull request on the branch `chore/tools-update`. The normal CI runs on that pull request. Merge it when CI passes.
+`scripts/tools-check.mjs` compares these four with upstream and prints a table. The Tools workflow runs it every Monday, writes the new pins, refreshes the lock files and opens one pull request on the branch `chore/tools-update`. A pull request that a workflow opens starts no other workflows, so the Tools workflow then starts CI on that branch itself. Merge it when CI passes.
 
 ### Run it by hand
 
