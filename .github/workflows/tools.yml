@@ -5,7 +5,7 @@ name: Tools
 # When one is behind, it opens a single pull request that CI then tests.
 on:
   schedule:
-    - cron: "0 6 * * 1"
+    - cron: "0 6 1 * *"
   workflow_dispatch:
 
 permissions:
@@ -57,7 +57,7 @@ jobs:
             chore
             ops
           body: |
-            The weekly tools check found newer versions of the pinned tools.
+            The monthly tools check found newer versions of the pinned tools.
 
             ```
             ${{ steps.check.outputs.report }}
