@@ -107,9 +107,7 @@ runs:
         file="$RUNNER_TEMP/wp-shakedown-report/report.sarif"
         [ -f "$file" ] || exit 0
         prefix=$(node -e 'console.log(require("node:path").relative(process.env.GITHUB_WORKSPACE, require("node:path").resolve(process.env.GITHUB_WORKSPACE, process.env.INPUT_PATH)).split(require("node:path").sep).join("/"))')
-        if [ -n "$prefix" ]; then
-          node "$GITHUB_ACTION_PATH/scripts/action-sarif.mjs" "$file" "$prefix"
-        fi
+        node "$GITHUB_ACTION_PATH/scripts/action-sarif.mjs" "$file" "$prefix"
         echo "found=true" >> "$GITHUB_OUTPUT"
 
     - name: Upload SARIF

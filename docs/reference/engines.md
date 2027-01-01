@@ -385,4 +385,4 @@ WordPress starts without plugins, themes and cron, and the tests run inside a da
 
 The engines do not look into `vendor`, `node_modules` or folders whose name starts with a dot.
 
-`eslint` and `stylelint` also skip `build`, `dist` and `bower_components`, files that end in `.min.js` or `.min.css`, and generated files. A file counts as generated when it has a line longer than 500 characters near the top, a source map comment at the end, or a `.map` file next to it.
+`eslint` and `stylelint` also skip `build`, `dist` and `bower_components`, files that end in `.min.js` or `.min.css`, and generated files. A file counts as generated when it has a line longer than 500 characters near the top, a source map comment at the end, or a `.map` file next to it. `style-rtl.css` counts as generated when `style.css` is next to it.

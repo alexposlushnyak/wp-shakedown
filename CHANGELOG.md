@@ -4,9 +4,22 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [0.4.1] - 2027-01-01
+
 ### Changed
 
+- New versions of the tools a run uses: PHPStan 2.4.1, PHP_CodeSniffer 3.13.7, the WordPress 7.2 stubs, ESLint 10.17, `@wordpress/stylelint-config` 27.3 and the bundled PHP 3.1.73. The first run after the update installs them.
 - The workflow that looks for newer versions of the pinned tools runs once a month. It ran every week.
+
+### Fixed
+
+- `stylelint` skips `style-rtl.css` when `style.css` is next to it. RTLCSS writes that copy, so every finding in the stylesheet showed twice.
+- The GitHub Action uploads a report with more than 25,000 findings. GitHub rejected the file. The upload now leaves out the least severe findings above the limit.
+- When npm cannot install ESLint and Stylelint, the message gives the cause. It gave only the path of a log file.
+
+### Security
+
+- Updated `cross-spawn`, `minimatch`, `js-yaml` and `ws` in the tools wp-shakedown installs, and `cross-spawn` and `minimatch` in the packages that build the web page. Each had a published advisory.
 
 ## [0.4.0] - 2026-11-27
 
@@ -133,7 +146,8 @@ A WordPress folder gets the engines above for every theme and plugin in it, and 
 
 - The PHP tools install themselves with Composer on the first run, and the JavaScript and CSS tools with npm. Versions are pinned.
 
-[Unreleased]: https://github.com/alexposlushnyak/wp-shakedown/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/alexposlushnyak/wp-shakedown/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/alexposlushnyak/wp-shakedown/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/alexposlushnyak/wp-shakedown/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/alexposlushnyak/wp-shakedown/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/alexposlushnyak/wp-shakedown/compare/v0.1.0...v0.2.0

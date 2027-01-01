@@ -20,10 +20,12 @@ export function sourceFiles(root: string, exts: string[]): string[] {
   return out.sort();
 }
 
-/** True for built output: a very long line near the top, a source map comment, or a sibling .map file. */
+/** True for built output: a very long line near the top, a source map comment, a sibling .map file, or the right-to-left copy of a stylesheet. */
 export function isGenerated(file: string): boolean {
   try {
     if (existsSync(`${file}.map`)) return true;
+    // RTLCSS writes style-rtl.css from style.css, so every finding would show twice.
+    if (file.endsWith('-rtl.css') && existsSync(file.replace(/-rtl\.css$/, '.css'))) return true;
     const fd = openSync(file, 'r');
     try {
       const size = statSync(file).size;

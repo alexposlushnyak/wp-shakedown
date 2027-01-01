@@ -41,7 +41,7 @@ Use a release tag in place of `main` to keep the version fixed.
 | `path` | `.` | The folder to test, relative to the repository |
 | `preset`, `level`, `fail-on` | empty | The same as `--preset`, `--level` and `--fail-on`. Empty leaves the choice to `wp-shakedown.json` |
 | `php-version` | `8.3` | The PHP the engines run on |
-| `sarif` | `true` | Uploads `report.sarif` to code scanning. The job needs `security-events: write`, and code scanning has to be available for the repository. Set `false` otherwise |
+| `sarif` | `true` | Uploads `report.sarif` to code scanning. The job needs `security-events: write`, and code scanning has to be available for the repository. Set `false` otherwise. GitHub takes 25,000 findings per upload, so a larger report loses its least severe ones there. `report.json` has them all |
 | `artifact` | `wp-shakedown-report` | The name of the artifact with the report. Empty skips it |
 
 The outputs are `exit-code` and `report-dir`. The action runs the version of wp-shakedown that the tag names, from its own files, so it needs no npm package.

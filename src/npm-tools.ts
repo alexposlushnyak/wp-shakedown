@@ -24,7 +24,15 @@ export interface NpmToolsSpec {
   installing: string;
 }
 
-const lastLine = (s: string): string => s.split('\n').map((l) => l.trim()).filter(Boolean).pop() ?? '';
+/** What npm said went wrong. Its last line only names a log file, and the cause stands first. */
+export function npmError(output: string): string {
+  const lines = output
+    .split('\n')
+    .filter((l) => l.startsWith('npm error'))
+    .map((l) => l.slice('npm error'.length).trim())
+    .filter((l) => l && !l.startsWith('A complete log'));
+  return lines.slice(0, 3).join(' ') || output.trim().split('\n').pop()!.trim();
+}
 
 // Resolves to the package root from both src and dist.
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -55,7 +63,7 @@ async function install(spec: NpmToolsSpec, note: (m: string) => void): Promise<s
   const r = await exec(npm, ['ci', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: tmp });
   if (r.code !== 0) {
     rmSync(tmp, { recursive: true, force: true });
-    throw new Error(`npm could not install ${spec.what}: ${lastLine(r.stderr) || lastLine(r.stdout)}`);
+    throw new Error(`npm could not install ${spec.what}: ${npmError(r.stderr || r.stdout)}`);
   }
   try {
     renameSync(tmp, dir);
