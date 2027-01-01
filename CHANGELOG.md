@@ -4,6 +4,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Changed
+
+- The workflow that looks for newer versions of the pinned tools runs once a month. It ran every week.
+
 ## [0.4.0] - 2026-11-27
 
 ### Added
