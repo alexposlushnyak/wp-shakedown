@@ -5,6 +5,7 @@ import './env.ts';
 import { categoriseJs, parseEslint } from '../src/engines/eslint.ts';
 import { categoriseCss, parseStylelint } from '../src/engines/stylelint.ts';
 import { isGenerated, sourceFiles } from '../src/js/files.ts';
+import { npmError } from '../src/npm-tools.ts';
 import { tmp, write } from './helpers.ts';
 
 test('categoriseJs groups the rules', () => {
@@ -78,5 +79,14 @@ test('isGenerated spots built files', (t) => {
   write(path.join(dir, 'sib.js.map'), '{}');
   assert.equal(isGenerated(write(path.join(dir, 'sib.js'), 'var a;\n')), true);
   assert.equal(isGenerated(write(path.join(dir, 'plain.js'), 'var a;\n')), false);
+  write(path.join(dir, 'main.css'), 'a{}\n');
+  assert.equal(isGenerated(write(path.join(dir, 'main-rtl.css'), 'a{}\n')), true);
+  assert.equal(isGenerated(write(path.join(dir, 'only-rtl.css'), 'a{}\n')), false);
   assert.equal(isGenerated(path.join(dir, 'missing.js')), false);
+});
+
+test('npmError gives the cause and not the path of the log file', () => {
+  const err = ['npm warn old', 'npm error code ERESOLVE', 'npm error ERESOLVE could not resolve', 'npm error', 'npm error While resolving: a@2', 'npm error Found: b@1', 'npm error A complete log of this run can be found in: /x.log'];
+  assert.equal(npmError(err.join('\n')), 'code ERESOLVE ERESOLVE could not resolve While resolving: a@2');
+  assert.equal(npmError('npm stopped\nkilled\n'), 'killed');
 });

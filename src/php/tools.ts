@@ -93,7 +93,6 @@ async function install(note: (m: string) => void): Promise<string> {
   rmSync(tmp, { recursive: true, force: true });
   mkdirSync(tmp, { recursive: true });
   for (const f of ['composer.json', 'composer.lock']) copyFileSync(path.join(bundled, f), path.join(tmp, f));
-  // shortcut: composer runs without a shell, so composer.bat on Windows is not found. Spawn through a shell there when Windows support is tested.
   const args = ['install', '--no-dev', '--no-interaction', '--no-progress', '--working-dir', tmp];
   const r = bundledPhp ? await runPhp(['-d', 'memory_limit=-1', phar, ...args], { note }) : await exec(composer, args);
   if (r.code !== 0) {
